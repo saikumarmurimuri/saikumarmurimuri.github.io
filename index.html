@@ -1,400 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sai Kumar Murimuri — SOC Analyst L2</title>
+<title>Sai Kumar Murimuri — SOC Analyst L2 | Full-Time Opportunities</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0A0E12;
-    --panel:#10161D;
-    --panel-2:#141B23;
-    --line:#1F2A34;
-    --text:#E6EDF3;
-    --muted:#8B98A5;
-    --crit:#FF5C5C;
-    --high:#FFA940;
-    --med:#F2D66C;
-    --ok:#34D399;
-    --info:#4EA1F7;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Space Grotesk', sans-serif;
-    line-height:1.55;
-  }
-  ::selection{background:var(--info); color:#0A0E12;}
-  .mono{font-family:'IBM Plex Mono', monospace;}
-  a{color:inherit;}
-  .wrap{max-width:1040px; margin:0 auto; padding:0 24px;}
-
-  /* topbar */
-  .topbar{
-    position:sticky; top:0; z-index:50;
-    background:rgba(10,14,18,0.9);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  .topbar-inner{display:flex; align-items:center; justify-content:space-between; height:60px;}
-  .logo{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:14px; letter-spacing:0.5px;}
-  .logo .dot{color:var(--ok);}
-  .navlinks{display:flex; gap:28px; font-size:13px; font-family:'IBM Plex Mono',monospace;}
-  .navlinks a{color:var(--muted); text-decoration:none; transition:color .15s;}
-  .navlinks a:hover{color:var(--text);}
-  @media (max-width:640px){ .navlinks{display:none;} }
-
-  /* hero / incident banner */
-  .hero{padding:64px 0 40px; border-bottom:1px solid var(--line);}
-  .ticket-id{
-    display:inline-flex; align-items:center; gap:10px;
-    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted);
-    border:1px solid var(--line); padding:6px 12px; border-radius:4px;
-    margin-bottom:24px;
-  }
-  .status-pill{
-    display:inline-flex; align-items:center; gap:6px;
-    font-size:11px; font-weight:600; letter-spacing:0.6px;
-    padding:2px 8px; border-radius:3px; text-transform:uppercase;
-  }
-  .status-pill.active{background:rgba(52,211,153,0.12); color:var(--ok); border:1px solid rgba(52,211,153,0.3);}
-  .status-pill::before{content:''; width:6px; height:6px; border-radius:50%; background:currentColor;}
-
-  .hero h1{
-    font-size:clamp(32px, 5vw, 52px);
-    font-weight:700;
-    line-height:1.1;
-    letter-spacing:-0.5px;
-    margin-bottom:14px;
-  }
-  .hero h1 span{color:var(--muted); font-weight:500;}
-  .hero .role{
-    font-family:'IBM Plex Mono',monospace;
-    color:var(--high);
-    font-size:15px;
-    margin-bottom:18px;
-  }
-  .hero p.desc{color:var(--muted); max-width:560px; font-size:15px; margin-bottom:28px;}
-  .cta-row{display:flex; gap:12px; flex-wrap:wrap;}
-  .btn{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:13px; font-weight:600;
-    padding:11px 20px; border-radius:4px;
-    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
-    transition:transform .12s, background .12s;
-  }
-  .btn-primary{background:var(--ok); color:#08110C;}
-  .btn-primary:hover{transform:translateY(-1px);}
-  .btn-ghost{border:1px solid var(--line); color:var(--text);}
-  .btn-ghost:hover{border-color:var(--muted);}
-
-  /* metrics strip */
-  .metrics{
-    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
-    background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden;
-    margin-top:36px;
-  }
-  .metric{background:var(--panel); padding:18px 16px;}
-  .metric .num{font-family:'IBM Plex Mono',monospace; font-size:26px; font-weight:600; color:var(--ok);}
-  .metric .label{font-size:11px; color:var(--muted); margin-top:4px; letter-spacing:0.3px;}
-  @media (max-width:640px){ .metrics{grid-template-columns:repeat(2,1fr);} }
-
-  section{padding:56px 0;}
-  section:not(.hero){border-bottom:1px solid var(--line);}
-  .eyebrow{
-    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--info);
-    text-transform:uppercase; letter-spacing:1px; margin-bottom:10px;
-  }
-  h2{font-size:28px; font-weight:700; margin-bottom:8px;}
-  .section-sub{color:var(--muted); font-size:14px; margin-bottom:32px; max-width:620px;}
-
-  /* skill matrix */
-  .skill-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px;}
-  .skill-card{
-    background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:16px;
-  }
-  .skill-card .cat{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;}
-  .tags{display:flex; flex-wrap:wrap; gap:6px;}
-  .tag{
-    font-family:'IBM Plex Mono',monospace; font-size:11px;
-    padding:4px 8px; border-radius:3px; background:var(--panel-2); color:var(--text); border:1px solid var(--line);
-  }
-
-  /* incident/case cards */
-  .case-card{
-    background:var(--panel); border:1px solid var(--line); border-radius:8px;
-    padding:24px; margin-bottom:18px;
-  }
-  .case-head{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:14px;}
-  .case-id{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted);}
-  .sev{
-    font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; text-transform:uppercase;
-    padding:3px 9px; border-radius:3px; letter-spacing:0.4px;
-  }
-  .sev-crit{background:rgba(255,92,92,0.12); color:var(--crit); border:1px solid rgba(255,92,92,0.3);}
-  .sev-high{background:rgba(255,169,64,0.12); color:var(--high); border:1px solid rgba(255,169,64,0.3);}
-  .sev-med{background:rgba(242,214,108,0.12); color:var(--med); border:1px solid rgba(242,214,108,0.3);}
-  .case-card h3{font-size:19px; margin-bottom:8px;}
-  .case-card p{color:var(--muted); font-size:14px; margin-bottom:16px;}
-  .stat-row{display:flex; gap:28px; flex-wrap:wrap; margin-bottom:16px;}
-  .stat{}
-  .stat .val{font-family:'IBM Plex Mono',monospace; font-size:22px; font-weight:600; color:var(--ok);}
-  .stat .lbl{font-size:11px; color:var(--muted); margin-top:2px;}
-  .case-footer{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;}
-  .repo-link{
-    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--info); text-decoration:none;
-    display:inline-flex; align-items:center; gap:6px;
-  }
-  .repo-link:hover{text-decoration:underline;}
-  .tools-inline{display:flex; gap:6px; flex-wrap:wrap;}
-
-  /* mitre grid */
-  .mitre-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;}
-  .mitre-cell{
-    background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px;
-    font-family:'IBM Plex Mono',monospace;
-  }
-  .mitre-cell .tid{font-size:11px; color:var(--info); margin-bottom:4px;}
-  .mitre-cell .tname{font-size:13px;}
-
-  footer{padding:48px 0 60px;}
-  .contact-row{display:flex; gap:22px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:13px; margin-top:18px;}
-  .contact-row a{text-decoration:none; color:var(--muted); border-bottom:1px solid transparent; transition:.15s;}
-  .contact-row a:hover{color:var(--text); border-color:var(--text);}
-  .foot-note{color:var(--muted); font-size:12px; margin-top:32px; font-family:'IBM Plex Mono',monospace;}
+:root{--bg:#F5F7FA;--panel:#fff;--line:#DAE1EA;--txt:#0E1A2B;--dim:#4F5F72;--acc:#1D4ED8;--hi:#1D4ED8;--warn:#B45309;--tint:#EAF0FE;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+.m{font-family:"IBM Plex Mono",ui-monospace,monospace}h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+a{color:var(--hi);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding-top:12px;padding-bottom:12px}
+nav .p{color:var(--acc);margin-right:auto}nav a{color:var(--dim);font-size:14px}
+header{padding:72px 0 48px}
+.badge{display:inline-block;background:var(--tint);color:var(--acc);padding:2px 10px;border-radius:4px;font-size:13px}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:18px 0 4px;line-height:1.1}
+h1 span{color:var(--dim);font-weight:500}
+.sub{color:var(--dim);margin:0 0 20px}
+header p.lead{max-width:62ch}
+.btn{display:inline-block;padding:9px 18px;border:1px solid var(--acc);border-radius:6px;margin:8px 10px 0 0}
+.btn.f{background:var(--acc);color:#fff}.btn{background:var(--panel);border-color:var(--line);color:var(--txt);border-radius:8px;font-weight:600}.btn.f{border-color:var(--acc)}.btn:hover{text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:40px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:1.7rem;color:var(--acc)}.stat span{color:var(--dim);font-size:13px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.k{color:var(--acc);font-size:13px}
+h2{margin:4px 0 6px;font-size:1.7rem}
+.d{color:var(--dim);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:8px 0;font-size:1.1rem}.card p{margin:0 0 12px;color:var(--dim);font-size:15px}
+.id{color:var(--hi);font-size:12px;display:flex;justify-content:space-between;gap:8px}.id i{color:var(--warn);font-style:normal}
+.mt{display:flex;gap:18px;margin:10px 0}.mt b{color:var(--acc);font-size:1.3rem;display:block;line-height:1.2}.mt span{font-size:12px;color:var(--dim)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{background:var(--tint);color:var(--txt);border-radius:6px;padding:3px 9px;font-size:12px;font-family:"IBM Plex Mono",monospace}
+.cat{font-size:13px;color:var(--hi);margin-bottom:6px}
+.note{color:var(--dim);font-size:14px;margin-top:20px}
+.mitre{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.mitre div{border:1px solid var(--line);background:var(--panel);padding:12px 14px;border-radius:10px}
+.mitre b{color:var(--acc);display:block;font-size:13px}
+.about{max-width:68ch}
+.ct{list-style:none;padding:0;margin:20px 0 0}.ct li{margin:6px 0}.ct span{color:var(--dim);display:inline-block;width:80px;font-size:13px}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;color:var(--hi);font-size:14px}details h4{margin:16px 0 4px;color:var(--acc);font-size:14px}details ul,details ol{margin:4px 0;padding-left:20px;color:var(--dim);font-size:14px}details p{font-size:14px;color:var(--dim);margin:4px 0}.tl{border-left:2px solid var(--line);padding-left:18px;margin:0 0 26px}.tl .id{margin-bottom:2px}.tl ul{margin:8px 0 0;padding-left:18px;color:var(--dim);font-size:15px}.tl li{margin:4px 0}.cv{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px;color:var(--dim);font-size:14px}section#contact .ct a{color:var(--hi)}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--dim);font-size:14px}
 </style>
 </head>
 <body>
+<nav class="m"><div class="w">
+<span class="p">sai@soc:~$</span>
+<a href="#ir">Incident Response</a><a href="#work">Vuln Mgmt</a><a href="#experience">Experience</a><a href="#playbooks">Playbooks</a><a href="#mitre">MITRE</a><a href="#about">About</a><a href="#contact">Contact</a>
+</div></nav>
 
-<div class="topbar">
-  <div class="wrap topbar-inner">
-    <div class="logo">sai<span class="dot">@</span>soc<span class="dot">:</span>~$</div>
-    <div class="navlinks">
-      <a href="#ir">Incident Response</a>
-      <a href="#work">Vuln Mgmt</a>
-      <a href="#playbooks">Playbooks</a>
-      <a href="#mitre">MITRE</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
+<header><div class="w">
+<span class="badge m">INC-0001 · open to full-time roles</span>
+<h1>Sai Kumar Murimuri <span>/ SOC Analyst L2</span></h1>
+<p class="sub m">// vulnerability management · detection engineering · threat hunting</p>
+<p class="lead">I triage, remediate, and hunt — turning raw alerts and CVE noise into measurable risk reduction. This is a working record of that process: real methodology, real metrics, no filler.</p>
+<a class="btn f" href="#work">View case studies</a><a class="btn" href="#contact">Get in touch</a><a class="btn" href="Murimuri_Sai_SOC_L2_Resume.pdf" download>Download CV</a>
+<div class="stats">
+<div class="stat"><b class="m">400+</b><span>High-severity incidents investigated &amp; contained</span></div>
+<div class="stat"><b class="m">+25%</b><span>Detection accuracy improvement</span></div>
+<div class="stat"><b class="m">+30%</b><span>MTTD/MTTR improvement via SIEM tuning</span></div>
+<div class="stat"><b class="m">~95%</b><span>Open file-share vuln backlog reduced</span></div>
+<div class="stat"><b class="m">~89%</b><span>CVE ticket volume reduced</span></div>
+<div class="stat"><b class="m">~5 yrs</b><span>SOC experience, L2</span></div>
 </div>
+</div></header>
 
-<header class="hero wrap">
-  <div class="ticket-id">
-    INC-0001 <span class="status-pill active">open to work</span>
-  </div>
-  <h1>Sai Kumar Murimuri <span>/ SOC Analyst L2</span></h1>
-  <div class="role">// vulnerability management · detection engineering · threat hunting</div>
-  <p class="desc">I triage, remediate, and hunt — turning raw alerts and CVE noise into measurable risk reduction. This is a working record of that process: real methodology, real metrics, no filler.</p>
-  <div class="cta-row">
-    <a class="btn btn-primary" href="#work">View case studies →</a>
-    <a class="btn btn-ghost" href="#contact">Get in touch</a>
-  </div>
+<section id="stack"><div class="w">
+<div class="k m">Stack</div><h2>Tooling &amp; coverage</h2>
+<p class="d">The platforms and frameworks this portfolio's work is built on.</p>
+<div class="grid">
+<div class="card"><div class="cat m">SIEM / SOAR</div><div class="tags"><span class="tag">Splunk</span><span class="tag">Microsoft Sentinel</span><span class="tag">Devo SIEM/SOAR</span><span class="tag">Splunk SOAR</span></div></div>
+<div class="card"><div class="cat m">EDR / XDR</div><div class="tags"><span class="tag">CrowdStrike Falcon</span><span class="tag">Defender XDR</span><span class="tag">Trend Micro XDR</span><span class="tag">MS Defender for Endpoint</span><span class="tag">Trellix</span></div></div>
+<div class="card"><div class="cat m">Email Security</div><div class="tags"><span class="tag">Proofpoint</span><span class="tag">Mimecast</span><span class="tag">TMES</span></div></div>
+<div class="card"><div class="cat m">Cloud / Identity</div><div class="tags"><span class="tag">Microsoft 365</span><span class="tag">Azure</span><span class="tag">Entra ID</span></div></div>
+<div class="card"><div class="cat m">Vulnerability Mgmt</div><div class="tags"><span class="tag">Tenable.SC</span><span class="tag">Nessus</span><span class="tag">CVE Prioritization</span></div></div>
+<div class="card"><div class="cat m">Threat Detection</div><div class="tags"><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Cyber Kill Chain</span><span class="tag">IOC Analysis</span></div></div>
+<div class="card"><div class="cat m">Threat Intelligence</div><div class="tags"><span class="tag">VirusTotal</span><span class="tag">MISP</span><span class="tag">AbuseIPDB</span><span class="tag">Recorded Future</span></div></div>
+<div class="card"><div class="cat m">Query &amp; Ticketing</div><div class="tags"><span class="tag">SPL</span><span class="tag">KQL</span><span class="tag">ServiceNow</span><span class="tag">Jira</span></div></div>
+</div>
+</div></section>
 
-  <div class="metrics">
-    <div class="metric"><div class="num">400+</div><div class="label">High-severity incidents investigated & contained</div></div>
-    <div class="metric"><div class="num">+25%</div><div class="label">Detection accuracy improvement</div></div>
-    <div class="metric"><div class="num">+30%</div><div class="label">MTTD/MTTR improvement via SIEM tuning</div></div>
-    <div class="metric"><div class="num">~95%</div><div class="label">Open file-share vuln backlog reduced</div></div>
-    <div class="metric"><div class="num">~89%</div><div class="label">CVE ticket volume reduced</div></div>
-    <div class="metric"><div class="num">4.6+ yrs</div><div class="label">SOC experience, L2</div></div>
-  </div>
-</header>
+<section id="ir"><div class="w">
+<div class="k m">Featured</div><h2>Incident response &amp; detection tuning</h2>
+<p class="d">Day-to-day SOC L2 work: triage, containment, and making the detection layer smarter over time.</p>
+<div class="grid">
+<div class="card"><div class="id m"><span>IR-2026-001 · High-Severity Incident Response</span><i>core function</i></div>
+<h3>Investigating &amp; containing high-severity incidents</h3>
+<p>End-to-end L2 ownership of security alerts across endpoint, network, email, identity, and cloud — from initial triage through containment and closure, covering phishing, account compromise, malware, and unauthorized access scenarios.</p>
+<div class="mt m"><div><b>400+</b><span>high-severity incidents investigated &amp; contained</span></div><div><b>+25%</b><span>improvement in detection accuracy</span></div></div>
+<div class="tags"><span class="tag">XDR</span><span class="tag">SIEM</span><span class="tag">SOAR</span></div></div>
+<div class="card"><div class="id m"><span>IR-2026-002 · Detection Engineering</span><i>ongoing</i></div>
+<h3>SIEM tuning &amp; correlation rule optimization</h3>
+<p>Reduced noise and improved signal quality by refining detection logic and correlation rules — fewer false positives reaching the queue, faster time to detect and respond.</p>
+<div class="mt m"><div><b>+30%</b><span>MTTD/MTTR improvement</span></div></div>
+<div class="tags"><span class="tag">SPL</span><span class="tag">KQL</span><span class="tag">Correlation rules</span></div></div>
+</div>
+</div></section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="eyebrow">Stack</div>
-    <h2>Tooling & coverage</h2>
-    <p class="section-sub">The platforms and frameworks this portfolio's work is built on.</p>
-    <div class="skill-grid">
-      <div class="skill-card">
-        <div class="cat">SIEM / SOAR</div>
-        <div class="tags"><span class="tag">Splunk</span><span class="tag">Microsoft Sentinel</span><span class="tag">Devo SIEM/SOAR</span><span class="tag">FireEye Helix</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="cat">EDR / XDR</div>
-        <div class="tags"><span class="tag">Trend Micro XDR</span><span class="tag">MS Defender for Endpoint</span><span class="tag">Trellix</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="cat">Email Security</div>
-        <div class="tags"><span class="tag">Proofpoint</span><span class="tag">Mimecast</span><span class="tag">TMES</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="cat">Cloud / Identity</div>
-        <div class="tags"><span class="tag">Microsoft 365</span><span class="tag">Azure</span><span class="tag">Entra ID</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="cat">Vulnerability Mgmt</div>
-        <div class="tags"><span class="tag">Tenable.SC</span><span class="tag">Nessus</span><span class="tag">CVE Prioritization</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="cat">Threat Detection</div>
-        <div class="tags"><span class="tag">MITRE ATT&CK</span><span class="tag">Cyber Kill Chain</span><span class="tag">IOC Analysis</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="cat">Threat Intelligence</div>
-        <div class="tags"><span class="tag">VirusTotal</span><span class="tag">MISP</span><span class="tag">AbuseIPDB</span><span class="tag">Recorded Future</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="cat">Query & Ticketing</div>
-        <div class="tags"><span class="tag">SPL</span><span class="tag">KQL</span><span class="tag">ServiceNow</span><span class="tag">Jira</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="work"><div class="w">
+<div class="k m">Featured</div><h2>Vulnerability management</h2>
+<p class="d">Backlog reduction, tracked end-to-end from ticket creation to verified remediation.</p>
+<div class="grid">
+<div class="card"><div class="id m"><span>VM-2024-001 · Open File Share Remediation</span><i>high impact</i></div>
+<h3>Open File Share vulnerability backlog</h3>
+<p>Owned remediation of a persistent open file-share exposure across the environment — tracked through ServiceNow, verified against Tenable.SC / Nessus rescans, and closed out with a knowledge-base article so the fix pattern didn't have to be re-solved by the next analyst.</p>
+<div class="mt m"><div><b>~95%</b><span>backlog reduced in 6 months</span></div><div><b>100%</b><span>verified via rescan, not self-reported</span></div></div>
+<div class="tags"><span class="tag">Tenable.SC</span><span class="tag">Nessus</span><span class="tag">ServiceNow</span></div></div>
+<div class="card"><div class="id m"><span>VM-2024-002 · CVE Ticket Reduction</span><i>ongoing program</i></div>
+<h3>CVE-related ticket volume</h3>
+<p>Drove a structured remediation cadence for CVE-linked tickets — prioritizing by exploitability and asset criticality rather than raw CVSS score, and closing the loop with rescan-verified evidence.</p>
+<div class="mt m"><div><b>~89%</b><span>ticket volume reduced over 12 months</span></div></div>
+<div class="tags"><span class="tag">CVSS triage</span><span class="tag">ServiceNow</span></div></div>
+</div>
+</div></section>
 
-<section id="ir">
-  <div class="wrap">
-    <div class="eyebrow">Featured</div>
-    <h2>Incident response & detection tuning</h2>
-    <p class="section-sub">Day-to-day SOC L2 work: triage, containment, and making the detection layer smarter over time.</p>
+<section id="experience"><div class="w">
+<div class="k m">Career</div><h2>Experience</h2>
+<p class="d">Hyderabad, India · 24x7 SOC operations</p>
+<div class="tl"><div class="id m"><span>Principal Engineer (SOC L2 Analyst) · Wissen Infotech</span><i>Jan 2026 – Oct 2026</i></div><ul>
+<li>Investigated escalated high-priority alerts across endpoint, email, identity, network, and cloud using Devo SIEM/SOAR and Trend Micro XDR.</li>
+<li>Contained phishing, ransomware, BEC, account compromise, and brute-force attacks through endpoint isolation, account disablement, credential resets, and IOC/IP/URL blocking.</li>
+<li>Investigated Microsoft 365, Entra ID, and Defender for Office 365 alerts: risky sign-ins, OAuth abuse, MFA fatigue, mailbox compromise.</li>
+<li>Correlated Windows Event Logs, PowerShell, EDR, firewall, proxy, DNS, VPN, and email telemetry to scope incidents and rebuild attack timelines.</li>
+<li>Wrote 6+ SOPs and KB articles for phishing, endpoint, and identity incidents; supported 24x7 monitoring across 5,000+ endpoints.</li></ul></div>
+<div class="tl"><div class="id m"><span>Security Analyst (SOC L2) · Novo Nordisk</span><i>May 2022 – Nov 2025</i></div><ul>
+<li>Investigated and contained 400+ high-severity incidents: phishing, malware, ransomware, account compromise, data exfiltration.</li>
+<li>Improved MTTD/MTTR by 30% through SIEM tuning and SPL/KQL improvements across Splunk and Microsoft Sentinel.</li>
+<li>Built 8+ Splunk SOAR playbooks for IOC enrichment, alert investigation, and automated notifications.</li>
+<li>Tuned 20+ detection rules, cutting false-positive alerts by about 30%.</li>
+<li>Ran proactive threat hunts with SPL/KQL, threat intel, and MITRE ATT&amp;CK mapping.</li>
+<li>Investigated endpoint threats in CrowdStrike Falcon and Defender XDR: process trees, command lines, hashes, network connections.</li>
+<li>Automated reporting and data processing with Python, saving about 40% of manual effort.</li></ul></div>
+<div class="tl"><div class="id m"><span>Management Trainee · ICICI Prudential Life Insurance</span><i>Oct 2021 – Apr 2022</i></div><ul>
+<li>Monitored security events, triaged alerts, and escalated to L2/L3; managed incidents and requests in ServiceNow.</li></ul></div>
+<div class="cv"><span>Certification: Microsoft SC-200 (in progress)</span><span>PGPM (IT), ICFAI Business School, 2021</span><span>B.Com (Computers), Aurora's Degree &amp; PG College, 2018</span></div>
+</div></section>
 
-    <div class="case-card">
-      <div class="case-head">
-        <div class="case-id">IR-2026-001 · High-Severity Incident Response</div>
-        <span class="sev sev-crit">core function</span>
-      </div>
-      <h3>Investigating & containing high-severity incidents</h3>
-      <p>End-to-end L2 ownership of security alerts across endpoint, network, email, identity, and cloud — from initial triage through containment and closure, covering phishing, account compromise, malware, and unauthorized access scenarios.</p>
-      <div class="stat-row">
-        <div class="stat"><div class="val">400+</div><div class="lbl">high-severity incidents investigated & contained</div></div>
-        <div class="stat"><div class="val">+25%</div><div class="lbl">improvement in detection accuracy</div></div>
-      </div>
-      <div class="case-footer">
-        <div class="tools-inline"><span class="tag">XDR</span><span class="tag">SIEM</span><span class="tag">SOAR</span></div>
-        <a class="repo-link" href="#">view repo →</a>
-      </div>
-    </div>
+<section id="playbooks"><div class="w">
+<div class="k m">Documentation</div><h2>Playbooks &amp; detections</h2>
+<p class="d">Repeatable response procedures. Expand a card to read the full playbook.</p>
+<div class="grid">
+<div class="card"><div class="id m"><span>PB-001 · Phishing Incident Response</span><i>playbook</i></div>
+<h3>Phishing triage, containment &amp; escalation</h3>
+<p>Standard procedure for phishing reported by users, email gateways, or SIEM alerts: triage, enrichment, scoping, containment, and documentation.</p>
+<div class="tags"><span class="tag">Proofpoint</span><span class="tag">Mimecast</span><span class="tag">Entra ID</span><span class="tag">VirusTotal</span><span class="tag">T1566</span></div>
+<details><summary>Read the playbook</summary>
+<h4>Trigger sources</h4><ul><li>User report ("Report Phishing" button or forwarded email)</li><li>Gateway alert (Proofpoint or Mimecast)</li><li>SIEM correlation rule (suspicious sender domain, known IOC match)</li></ul>
+<h4>1. Initial triage</h4><ul><li>Review headers, sender, and reply-to address.</li><li>Check SPF, DKIM, DMARC results.</li><li>Identify links and attachments.</li></ul>
+<h4>2. Enrichment</h4><ul><li>Submit URLs and attachments to VirusTotal.</li><li>Check sender IP and domain in AlienVault OTX, MISP, AbuseIPDB.</li><li>Search the SIEM for other recipients to separate mass campaigns from targeted ones.</li></ul>
+<h4>3. Scope assessment</h4><ul><li>Count recipients; check for clicks or opens in gateway logs or EDR.</li><li>If credentials may be entered, review Entra ID sign-ins: impossible travel, new device, MFA prompts.</li></ul>
+<h4>4. Containment</h4><ul><li>Block sender domain and IP at gateway and firewall.</li><li>Purge the email from all mailboxes (M365 Security &amp; Compliance or Defender).</li><li>Block URL and IOCs across EDR and web proxy.</li><li>If compromised: force password reset, revoke sessions, re-register MFA.</li></ul>
+<h4>5. Root cause &amp; documentation</h4><ul><li>Record the timeline: delivery, detection, containment, resolution.</li><li>Map to ATT&amp;CK: T1566.001 (attachment) or T1566.002 (link).</li><li>Update detection rules or the SOAR playbook for new patterns.</li></ul>
+<h4>Escalate to L3 / IR lead if</h4><ul><li>Credentials confirmed compromised and used for further access.</li><li>Malware executed, confirmed by EDR.</li><li>A privileged or executive account is affected.</li><li>Lateral movement or data exfiltration is evident.</li></ul>
+<h4>Post-incident</h4><ul><li>Notify users if it was a broad campaign.</li><li>Update KB and playbook with new IOCs and lessons.</li><li>Track MTTD and MTTR.</li></ul>
+</details></div>
+<div class="card"><div class="id m"><span>PB-002 · Open File Share KB</span><i>reference</i></div>
+<h3>Open File Share remediation</h3>
+<p>Remediation path for open SMB share findings from Tenable.sc / Nessus, from enrichment through rescan-verified closure.</p>
+<div class="tags"><span class="tag">Tenable.sc</span><span class="tag">Nessus</span><span class="tag">SMB 445</span><span class="tag">KB</span></div>
+<details><summary>Read the KB article</summary>
+<h4>Issue</h4><p>A file or network share that isn't properly secured can be read or modified by unauthorized users or systems. Typical finding: Nessus plugin "Microsoft Windows SMB Shares Unprivileged Access" on port 445/TCP.</p>
+<h4>Detection &amp; enrichment</h4><ul><li>Finding raised from Tenable.sc / Nessus results.</li><li>A SOAR playbook posts first-seen date, plugin, port, protocol, and readable shares into the ticket.</li><li>Tenable mitigation guidance is attached to the ticket.</li></ul>
+<h4>Remediation (Windows)</h4><ol><li>Go to the shared folder's location on the host.</li><li>Confirm you have rights to change or remove the share.</li><li>Right-click the folder and choose Properties.</li><li>Open Sharing, then Advanced Sharing.</li><li>Click Permissions.</li><li>Select Everyone, click Remove, then Apply.</li></ol>
+<h4>Validation</h4><ul><li>Asset owner confirms the change in the ticket.</li><li>Rescan the host; close the ticket only on scan evidence.</li></ul>
+<h4>Notes</h4><ul><li>Prioritize by data sensitivity and asset criticality, not only severity score.</li><li>Record the fix pattern in the KB for the next analyst.</li></ul>
+</details></div>
+</div>
+</div></section>
 
-    <div class="case-card">
-      <div class="case-head">
-        <div class="case-id">IR-2026-002 · Detection Engineering</div>
-        <span class="sev sev-high">ongoing</span>
-      </div>
-      <h3>SIEM tuning & correlation rule optimization</h3>
-      <p>Reduced noise and improved signal quality by refining detection logic and correlation rules — fewer false positives reaching the queue, faster time to detect and respond.</p>
-      <div class="stat-row">
-        <div class="stat"><div class="val">+30%</div><div class="lbl">MTTD/MTTR improvement</div></div>
-      </div>
-      <div class="case-footer">
-        <div class="tools-inline"><span class="tag">SPL</span><span class="tag">KQL</span><span class="tag">Correlation rules</span></div>
-        <a class="repo-link" href="#">view repo →</a>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="mitre"><div class="w">
+<div class="k m">Coverage map</div><h2>MITRE ATT&amp;CK mapping</h2>
+<p class="d">Techniques this portfolio's detections and hunts map to.</p>
+<div class="mitre m">
+<div><b>T1078</b>Valid Accounts</div><div><b>T1021</b>Remote Services</div><div><b>T1190</b>Exploit Public-Facing App</div>
+<div><b>T1566</b>Phishing</div><div><b>T1210</b>Exploitation of Remote Services</div><div><b>T1082</b>System Info Discovery</div>
+</div>
+</div></section>
 
-<section id="work">
-  <div class="wrap">
-    <div class="eyebrow">Featured</div>
-    <h2>Vulnerability management</h2>
-    <p class="section-sub">Backlog reduction, tracked end-to-end from ticket creation to verified remediation.</p>
+<section id="about"><div class="w">
+<div class="k m">Background</div><h2>About</h2>
+<p class="about">SOC L2 analyst with nearly 5 years across enterprise Security Operations Centers, specializing in incident response, threat detection, threat hunting, malware analysis, cloud security monitoring, and detection engineering. Comfortable owning a finding from initial ticket through verified remediation — not just flagging it and moving on. Currently exploring the next full-time opportunity.</p>
+</div></section>
 
-    <div class="case-card">
-      <div class="case-head">
-        <div class="case-id">VM-2024-001 · Open File Share Remediation</div>
-        <span class="sev sev-crit">high impact</span>
-      </div>
-      <h3>Open File Share vulnerability backlog</h3>
-      <p>Owned remediation of a persistent open file-share exposure across the environment — tracked through ServiceNow, verified against Tenable.SC / Nessus rescans, and closed out with a knowledge-base article so the fix pattern didn't have to be re-solved by the next analyst.</p>
-      <div class="stat-row">
-        <div class="stat"><div class="val">~95%</div><div class="lbl">backlog reduced in 6 months</div></div>
-        <div class="stat"><div class="val">100%</div><div class="lbl">verified via rescan, not self-reported</div></div>
-      </div>
-      <div class="case-footer">
-        <div class="tools-inline">
-          <span class="tag">Tenable.SC</span><span class="tag">Nessus</span><span class="tag">ServiceNow</span>
-        </div>
-        <a class="repo-link" href="#">view repo →</a>
-      </div>
-    </div>
+<section id="contact"><div class="w">
+<div class="k m">Contact</div><h2>Let's talk</h2>
+<p class="d">Open to SOC / security operations roles.</p>
+<ul class="ct m">
+<li><span>email</span><a href="mailto:saikumarmm97@gmail.com">saikumarmm97@gmail.com</a></li>
+<li><span>phone</span><a href="tel:+919885510488">+91 98855 10488</a></li>
+<li><span>linkedin</span><a href="https://www.linkedin.com/in/sai-m-1b566632a">linkedin.com/in/sai-m</a></li>
+<li><span>cv</span><a href="Murimuri_Sai_SOC_L2_Resume.pdf" download>Murimuri_Sai_SOC_L2_Resume.pdf</a></li>
+<li><span>github</span><a href="https://github.com/saikumarmurimuri">github.com/saikumarmurimuri</a></li>
+</ul>
+</div></section>
 
-    <div class="case-card">
-      <div class="case-head">
-        <div class="case-id">VM-2024-002 · CVE Ticket Reduction</div>
-        <span class="sev sev-high">ongoing program</span>
-      </div>
-      <h3>CVE-related ticket volume</h3>
-      <p>Drove a structured remediation cadence for CVE-linked tickets — prioritizing by exploitability and asset criticality rather than raw CVSS score, and closing the loop with rescan-verified evidence.</p>
-      <div class="stat-row">
-        <div class="stat"><div class="val">~89%</div><div class="lbl">ticket volume reduced over 12 months</div></div>
-      </div>
-      <div class="case-footer">
-        <div class="tools-inline"><span class="tag">CVSS triage</span><span class="tag">ServiceNow</span></div>
-        <a class="repo-link" href="#">view repo →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="playbooks">
-  <div class="wrap">
-    <div class="eyebrow">Documentation</div>
-    <h2>Playbooks & detections</h2>
-    <p class="section-sub">Repeatable response procedures and detection logic — add each real playbook here as its own repo entry.</p>
-
-    <div class="case-card">
-      <div class="case-head">
-        <div class="case-id">PB-001 · Open File Share KB</div>
-        <span class="sev sev-med">reference</span>
-      </div>
-      <h3>Open File Share remediation KB article</h3>
-      <p>Documented the standard remediation path for open file-share findings so triage and fix steps are consistent across the team.</p>
-      <div class="case-footer">
-        <div class="tools-inline"><span class="tag">KB</span><span class="tag">SOC process</span></div>
-        <a class="repo-link" href="#">view doc →</a>
-      </div>
-    </div>
-
-    <p class="foot-note">// slot in additional playbooks, detection rules, and threat hunt writeups here as separate case-card blocks</p>
-  </div>
-</section>
-
-<section id="mitre">
-  <div class="wrap">
-    <div class="eyebrow">Coverage map</div>
-    <h2>MITRE ATT&CK mapping</h2>
-    <p class="section-sub">Techniques this portfolio's detections and hunts map to. Replace with your real coverage as you publish it.</p>
-    <div class="mitre-grid">
-      <div class="mitre-cell"><div class="tid">T1078</div><div class="tname">Valid Accounts</div></div>
-      <div class="mitre-cell"><div class="tid">T1021</div><div class="tname">Remote Services</div></div>
-      <div class="mitre-cell"><div class="tid">T1190</div><div class="tname">Exploit Public-Facing App</div></div>
-      <div class="mitre-cell"><div class="tid">T1566</div><div class="tname">Phishing</div></div>
-      <div class="mitre-cell"><div class="tid">T1210</div><div class="tname">Exploitation of Remote Services</div></div>
-      <div class="mitre-cell"><div class="tid">T1082</div><div class="tname">System Info Discovery</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap">
-    <div class="eyebrow">Background</div>
-    <h2>About</h2>
-    <p class="section-sub" style="max-width:680px;">
-      SOC L2 analyst with 4.6+ years across enterprise Security Operations Centers, specializing in incident response, threat detection, threat hunting, malware analysis, cloud security monitoring, and detection engineering. Comfortable owning a finding from initial ticket through verified remediation — not just flagging it and moving on. Currently exploring the next role, and open to freelance security consulting.
-    </p>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="wrap">
-    <div class="eyebrow">Contact</div>
-    <h2>Let's talk</h2>
-    <p class="section-sub">Open to SOC / security operations roles.</p>
-    <div class="contact-row">
-      <a href="mailto:saikumarmm97@gmail.com">saikumarmm97@gmail.com</a>
-      <a href="tel:+919885510488">+91 98855 10488</a>
-      <a href="https://www.linkedin.com/in/sai-m-1b566632a" target="_blank">linkedin.com/in/sai-m</a>
-      <a href="https://github.com/saikumarmurimuri" target="_blank">github.com/saikumarmurimuri</a>
-    </div>
-    <div class="foot-note">© Sai Kumar Murimuri — built as a static GitHub Pages site.</div>
-  </div>
-</footer>
-
+<footer><div class="w">© Sai Kumar Murimuri</div></footer>
 </body>
 </html>
